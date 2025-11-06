@@ -17,7 +17,12 @@ export default function useSubscribe() {
 	async function run() {
 		setStatus({ ok: false, code: 'wait', msg: 'Ожидание' });
 		subscribe(async r => await axios.post('http://127.0.0.1:3090/register', r))
-			.then(_ => setStatus({ ok: true, code: 'fresh', msg: 'Подписался на пуши' }))
+			.then(({ success, error }) => {
+				const [ok, code, msg, err] = success
+					? [true, 'fresh', 'Подписался на пуш']
+					: [false, 'error', 'Ошибка при попытке подписаться', error.toString()];
+				setStatus({ ok, code, msg, err })
+			})
 			.catch(err => setStatus({ ok: false, code: 'error', err: err.toString(), msg: 'Ошибка при обработке воркера' }))
 	}
 	async function reset() {

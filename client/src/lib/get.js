@@ -6,7 +6,7 @@
 export default async function get() {
 	const url = process.env.PUBLIC_PUSH_WORKER_URL;
 	const reg = await navigator.serviceWorker.getRegistration(url);
-	if (!reg) return;
+	if (!reg) return reg;
 	const pm = reg.pushManager;
 	const sub = await pm.getSubscription();
 	return sub;

@@ -21,5 +21,4 @@ export default async function unsubscribe(cb = (async () => { })) {
 		await sub.unsubscribe();
 		await cb(obj);
 	}
-	await reg.unregister();
 }
