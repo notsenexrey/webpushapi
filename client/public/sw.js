@@ -1,8 +1,8 @@
 self.addEventListener('push', function (event) {
-	console.log('Пришел пуш', event);
 	const data = event.data?.json() ?? {};
+	console.log('Пришел пуш', data);
 	const title = data.title || "Новое уведомление";
-	const body = data.message || "Нажмите чтобы перейти на страницу";
+	const body = data.options?.body || "Нажмите чтобы перейти на страницу";
 
 	self.registration.showNotification(title, {
 		body,
