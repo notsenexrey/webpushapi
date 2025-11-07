@@ -52,16 +52,11 @@ app.post('/unsub', (req, res) => {
 app.post('/push/:id', (req, res) => {
 	const id = req.params.id;
 	const data = req.body;
+	console.log('push q', data)
 	find(db, 'pushKeys', { _id: mongojs.ObjectId(id) }, true)
 		.then(doc => {
 			if (!doc) return Promise.reject({ message: 'Ключи не найдены в бд' });
-			const obj = JSON.stringify({
-				title: data.title,
-				options: {
-					body: data.body
-				}
-			});
-			console.log('obj', obj)
+			const obj = JSON.stringify(data);
 			return webpush.sendNotification(doc, obj, { TTL: 10000 })
 		})
 		.then(r => {
